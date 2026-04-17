@@ -1,0 +1,12 @@
+:root {
+  --g-black: #000000;
+  --g-white: #ffffff;
+  --g-pink: #fbeaec;
+  --g-pink-deep: #f5d6da;
+  --g-yellow: #fff566;
+  --g-yellow-hover: #fff089;
+  --g-blue: #1e3bff;
+  --g-gray: #f5f5f5;
+  --g-border: #e8e8e8;
+  --g-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}

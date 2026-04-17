@@ -1,0 +1,72 @@
+@import './styles/tokens.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader', ui-serif, Georgia, serif;
+  --color-g-black: #000000;
+  --color-g-white: #ffffff;
+  --color-g-pink: #fbeaec;
+  --color-g-pink-deep: #f5d6da;
+  --color-g-yellow: #fff566;
+  --color-g-yellow-hover: #fff089;
+  --color-g-blue: #1e3bff;
+  --color-g-gray: #f5f5f5;
+  --color-g-border: #e8e8e8;
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-black antialiased font-sans;
+  }
+}
+
+@layer utilities {
+  .page-transition {
+    animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-fade {
+    animation: heroFade 1s ease 0.15s both;
+  }
+
+  @keyframes heroFade {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.reveal--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
